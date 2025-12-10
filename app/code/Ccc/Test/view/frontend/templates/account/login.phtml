@@ -1,0 +1,166 @@
+<?php
+/**
+ * @var $block \Magento\Framework\View\Element\Template
+ */
+?>
+<div class="login-container">
+    <div class="block block-customer-login">
+        <div class="block-title">
+            <strong><?= $block->escapeHtml(__('User Login')) ?></strong>
+        </div>
+        <div class="block-content">
+            <form class="form form-login" 
+                  action="<?= $block->escapeUrl($block->getUrl('test/account/loginpost')) ?>" 
+                  method="post" 
+                  id="login-form"
+                  data-mage-init='{"validation":{}}'>
+                
+                <?= $block->getBlockHtml('formkey') ?>
+                
+                <fieldset class="fieldset login" data-hasrequired="<?= $block->escapeHtmlAttr(__('* Required Fields')) ?>">
+                    <legend class="legend"><span><?= $block->escapeHtml(__('Login Information')) ?></span></legend>
+                    
+                    <div class="field email required">
+                        <label class="label" for="email">
+                            <span><?= $block->escapeHtml(__('Email')) ?></span>
+                        </label>
+                        <div class="control">
+                            <input name="login[username]" 
+                                   value="" 
+                                   autocomplete="email" 
+                                   id="email" 
+                                   type="email" 
+                                   class="input-text" 
+                                   title="<?= $block->escapeHtmlAttr(__('Email')) ?>"
+                                   data-validate="{required:true, 'validate-email':true}"/>
+                        </div>
+                    </div>
+                    
+                    <div class="field password required">
+                        <label for="pass" class="label">
+                            <span><?= $block->escapeHtml(__('Password')) ?></span>
+                        </label>
+                        <div class="control">
+                            <input name="login[password]" 
+                                   type="password" 
+                                   autocomplete="current-password"
+                                   class="input-text" 
+                                   id="pass" 
+                                   title="<?= $block->escapeHtmlAttr(__('Password')) ?>"
+                                   data-validate="{required:true}"/>
+                        </div>
+                    </div>
+                    
+                    <div class="actions-toolbar">
+                        <div class="primary">
+                            <button type="submit" 
+                                    class="action login primary" 
+                                    name="send"
+                                    id="send2">
+                                <span><?= $block->escapeHtml(__('Sign In')) ?></span>
+                            </button>
+                        </div>
+                    </div>
+                </fieldset>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.login-container {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 0 15px;
+}
+
+.block-customer-login {
+    margin-bottom: 30px;
+    background: #fff;
+    padding: 30px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.block-title {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #1979c3;
+}
+
+.block-title strong {
+    font-size: 26px;
+    font-weight: 600;
+    color: #333;
+}
+
+.fieldset.login {
+    margin-bottom: 20px;
+}
+
+.legend {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+}
+
+.field .control input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 15px;
+    transition: border-color 0.3s;
+}
+
+.field .control input:focus {
+    border-color: #1979c3;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(25, 121, 195, 0.1);
+}
+
+.actions-toolbar {
+    margin-top: 30px;
+}
+
+.action.login.primary {
+    width: 100%;
+    background-color: #1979c3;
+    color: #fff;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.action.login.primary:hover {
+    background-color: #006bb4;
+}
+
+.action.login.primary:active {
+    transform: translateY(1px);
+}
+
+/* Required field indicator */
+.field.required label span:after {
+    content: ' *';
+    color: #e02b27;
+    font-weight: bold;
+}
+</style>
